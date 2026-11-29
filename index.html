@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siradj Belmili — Backend & Full-Stack Developer</title>
+<meta name="description" content="Siradj Belmili — backend & full-stack developer from Algeria. TypeScript, Node.js, PostgreSQL and Flutter.">
+<meta property="og:title" content="Siradj Belmili — Backend & Full-Stack Developer">
+<meta property="og:description" content="I build REST APIs, real-time features and mobile apps.">
+<meta property="og:image" content="https://siradjbelmili.github.io/cleanApp/screenshots/showcase.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1120; --bg2:#0F172A; --card:#111A2E; --line:#1E293B; --line2:#273449;
+    --text:#E2E8F0; --muted:#94A3B8; --dim:#64748B;
+    --blue:#3B82F6; --sky:#38BDF8; --green:#34D399; --amber:#FBBF24; --violet:#A78BFA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* background */
+  .bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+  .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.55}
+  .g1{width:520px;height:520px;background:#1D4ED8;top:-180px;right:-120px}
+  .g2{width:420px;height:420px;background:#0E7490;top:260px;left:-220px;opacity:.35}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(11,17,32,.72);border-bottom:1px solid rgba(30,41,59,.7)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+  .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;font-size:14px;font-weight:800}
+  .links{display:flex;gap:28px;align-items:center;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .links a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14.5px;transition:transform .15s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(59,130,246,.7)}
+  .btn-blue:hover{background:#2563EB}
+  .btn-line{border:1px solid var(--line2);color:var(--text);background:rgba(17,26,46,.6)}
+  .btn-line:hover{border-color:#475569}
+
+  /* hero */
+  header{position:relative;padding:96px 0 80px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:rgba(17,26,46,.6)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:800;margin:22px 0 20px}
+  h1 .grad{background:linear-gradient(90deg,#60A5FA,var(--sky) 60%,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18.5px;color:var(--muted);max-width:540px}
+  .lead b{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+
+  /* terminal card */
+  .term{background:linear-gradient(180deg,#0F172A,#0B1222);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  .term-top{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .term-top i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-top span{margin-left:auto;color:var(--dim);font-size:12px}
+  .term pre{padding:20px 22px;font-size:13.5px;line-height:1.85;color:#CBD5E1;white-space:pre-wrap}
+  .k{color:#93C5FD}.s{color:#86EFAC}.c{color:var(--dim)}.p{color:#F9A8D4}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--sky);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+  .stat{border:1px solid var(--line);background:rgba(17,26,46,.55);border-radius:16px;padding:18px 20px}
+  .stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:13.5px;font-weight:600}
+
+  /* sections */
+  section{padding:88px 0}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+  h2{font-size:clamp(30px,3.8vw,42px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 12px;font-weight:800}
+  .sub{color:var(--muted);font-size:16.5px;max-width:600px}
+
+  /* projects */
+  .proj{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--line);background:var(--card);border-radius:24px;overflow:hidden;margin-top:40px;transition:border-color .2s}
+  .proj:hover{border-color:#334155}
+  .proj.rev{grid-template-columns:.9fr 1.1fr}
+  .proj.rev .visual{order:2}
+  .visual{position:relative;min-height:340px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .visual.tc{background:#DCE9FB}
+  .visual.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .visual.ws{background:radial-gradient(circle at 70% 30%,#134E4A,#0F172A 70%)}
+  .info{padding:38px 38px 34px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+  .tag.role{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.35);color:#93C5FD}
+  .tag.team{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);color:#6EE7B7}
+  .info h3{font-size:28px;letter-spacing:-.025em;margin-bottom:8px}
+  .info p{color:var(--muted);font-size:15.5px}
+  .bul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
+  .bul li{position:relative;padding-left:18px;font-size:14.5px;color:#CBD5E1}
+  .bul li b{color:#fff;font-weight:700}
+  .bul li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--sky)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+  .stack em{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;background:#0B1222;border:1px solid var(--line);color:#CBD5E1}
+  .plinks{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* wasselni illustration */
+  .chat{width:78%;display:flex;flex-direction:column;gap:12px}
+  .route{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(15,23,42,.85);border:1px solid #1F3A4A}
+  .route .pin{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,#5EEAD4 0 6px,transparent 6px 12px)}
+  .route small{font-size:12px;color:#99F6E4;font-weight:700}
+  .bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.45}
+  .b1{background:#1E293B;color:#E2E8F0;border-bottom-left-radius:5px}
+  .b2{align-self:flex-end;background:#0D9488;color:#fff;border-bottom-right-radius:5px}
+  .typing{display:flex;gap:4px;padding:12px 14px;background:#1E293B;border-radius:16px;width:max-content;border-bottom-left-radius:5px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#94A3B8;animation:ty 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes ty{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .seat{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #1F3A4A;font-size:13px}
+  .seat b{color:#5EEAD4}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+  .sk{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
+  .sk .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:14px}
+  .sk h4{font-size:16px;margin-bottom:10px}
+  .sk ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:14px}
+
+  /* approach */
+  .approach{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .ap{padding:24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,46,.9),rgba(17,26,46,.4))}
+  .ap .n{font-size:13px;color:var(--sky);font-weight:800}
+  .ap h4{font-size:17px;margin:6px 0 6px}
+  .ap p{color:var(--muted);font-size:14.5px}
+
+  /* contact */
+  .contact{position:relative;overflow:hidden;border-radius:28px;padding:60px;border:1px solid #1E3A8A;background:linear-gradient(135deg,#0F1E45,#0B1120 60%)}
+  .contact::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;background:#2563EB;filter:blur(120px);opacity:.45}
+  .contact h2{max-width:560px}
+  .contact .cta{position:relative;z-index:1}
+  footer{padding:36px 0 48px;color:var(--dim);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero,.proj,.proj.rev{grid-template-columns:1fr}
+    .proj.rev .visual{order:0}
+    .stats{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .approach{grid-template-columns:1fr}
+    .links a:not(.btn){display:none}
+    .contact{padding:40px 28px}
+  }
+  @media (max-width:520px){.skills{grid-template-columns:1fr}.info{padding:28px 24px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand"><span class="mark">SB</span>Siradj Belmili</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#approach">Approach</a>
+      <a class="btn btn-line" href="https://github.com/siradjbelmili">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="status"><span class="dot"></span>Open to challenges & collaborations · Algeria 🇩🇿</span>
+        <h1>Hi, I'm Siradj.<br>I build the <span class="grad">backend</span> that apps run on.</h1>
+        <p class="lead">Backend & full-stack developer working with <b>TypeScript, Node.js, PostgreSQL</b> and <b>Flutter</b>. I design APIs, authentication, real-time features and databases — and I can ship the whole app on my own.</p>
+        <div class="cta">
+          <a class="btn btn-blue" href="#projects">See my projects →</a>
+          <a class="btn btn-line" href="https://github.com/siradjbelmili">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            @siradjbelmili
+          </a>
+        </div>
+      </div>
+
+      <div class="term reveal">
+        <div class="term-top"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="mono">siradj.ts</span></div>
+<pre class="mono"><span class="k">const</span> siradj = {
+  role: <span class="s">"Backend & Full-Stack Dev"</span>,
+  location: <span class="s">"Algeria"</span>,
+  backend: [<span class="s">"Node.js"</span>, <span class="s">"TypeScript"</span>,
+            <span class="s">"Express"</span>, <span class="s">"Fastify"</span>],
+  data: [<span class="s">"PostgreSQL"</span>, <span class="s">"Prisma"</span>],
+  realtime: <span class="s">"Socket.io"</span>,
+  mobile: <span class="s">"Flutter"</span>,
+  languages: [<span class="s">"ar"</span>, <span class="s">"fr"</span>, <span class="s">"en"</span>],
+};
+
+<span class="c">// currently building →</span>
+<span class="p">await</span> ship(<span class="s">"something useful"</span>); <span class="cursor"></span></pre>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>2</b><span>Production-style apps</span></div>
+      <div class="stat"><b>37</b><span>Test files written</span></div>
+      <div class="stat"><b>3</b><span>Languages in my apps</span></div>
+      <div class="stat"><b>CI</b><span>Tests on every push</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Selected work</div>
+      <h2>Projects</h2>
+      <p class="sub">One app I built alone from database to UI, and one team platform where I owned key parts of the backend.</p>
+    </div>
+
+    <article class="proj reveal">
+      <div class="visual tc"><img src="https://siradjbelmili.github.io/cleanApp/screenshots/showcase.webp" alt="TempClean app screens" loading="lazy"></div>
+      <div class="info">
+        <div class="tags"><span class="tag role">Solo · Full-stack</span><span class="tag">Summer 2026</span></div>
+        <h3>💧 TempClean</h3>
+        <p>A mobile app to book professional water-tank cleaning in Algeria, with a separate experience for verified technicians.</p>
+        <ul class="bul">
+          <li>Phone OTP login with hashed codes, rate limiting and rotating refresh tokens</li>
+          <li>Booking flow with live price estimate, map location picker and photo uploads</li>
+          <li>Reservation tracking, technician verification, and French / Arabic / English</li>
+          <li>Backend and app covered by tests that run automatically on GitHub Actions</li>
+        </ul>
+        <div class="stack"><em>Flutter</em><em>TypeScript</em><em>Fastify</em><em>PostgreSQL</em><em>Prisma</em><em>Zod</em><em>Vitest</em></div>
+        <div class="plinks">
+          <a class="btn btn-blue" href="https://siradjbelmili.github.io/cleanApp/">Project page ↗</a>
+          <a class="btn btn-line" href="https://github.com/siradjbelmili/cleanApp">Source code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj rev reveal">
+      <div class="visual ws">
+        <div class="chat">
+          <div class="route"><span class="pin" style="background:#5EEAD4"></span><small>Alger</small><span class="line"></span><small>Constantine</small><span class="pin" style="background:#FBBF24"></span></div>
+          <div class="bubble b1">Salam! Is there still a seat for Friday morning? 🚗</div>
+          <div class="bubble b2">Yes, 2 seats left — departure at 8:00 from Bab Ezzouar.</div>
+          <div class="typing"><i></i><i></i><i></i></div>
+          <div class="seat"><span>Booking confirmed · 1 seat</span><b>✓</b></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag team">Team project</span><span class="tag role">Backend developer</span></div>
+        <h3>🚗 Wasselni <span style="font-size:15px;color:var(--dim);font-weight:600">وصّلني</span></h3>
+        <p>A carpooling platform connecting drivers and passengers across Algeria's wilayas — affordable, shared travel.</p>
+        <ul class="bul">
+          <li>Built the <b>real-time messaging system</b> between drivers and passengers with Socket.io</li>
+          <li>Built the <b>bookings module</b>: create, my bookings, details and cancel</li>
+          <li>Implemented <b>ride creation</b> on a modular Express + TypeScript API</li>
+        </ul>
+        <div class="stack"><em>Node.js</em><em>Express</em><em>TypeScript</em><em>Socket.io</em><em>PostgreSQL</em><em>Prisma</em></div>
+        <div class="plinks">
+          <a class="btn btn-line" href="https://github.com/Wasselnii/server">Backend repo ↗</a>
+          <a class="btn btn-line" href="https://github.com/Wasselnii">Team on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Toolbox</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="sk reveal"><div class="ic" style="background:rgba(59,130,246,.15)">⚙️</div><h4>Backend</h4><ul><li>Node.js · TypeScript</li><li>Express · Fastify</li><li>REST API design</li><li>Socket.io (real-time)</li></ul></div>
+      <div class="sk reveal"><div class="ic" style="background:rgba(56,189,248,.15)">🗄️</div><h4>Data</h4><ul><li>PostgreSQL</li><li>Prisma ORM & migrations</li><li>Schema & data modelling</li><li>Zod validation</li></ul></div>
+      <div class="sk reveal"><div class="ic" style="background:rgba(52,211,153,.14)">🔐</div><h4>Auth & security</h4><ul><li>OTP & JWT sessions</li><li>Refresh-token rotation</li><li>Rate limiting</li><li>Input sanitisation</li></ul></div>
+      <div class="sk reveal"><div class="ic" style="background:rgba(167,139,250,.15)">📱</div><h4>Mobile & tooling</h4><ul><li>Flutter · Dart</li><li>Vitest · flutter_test</li><li>GitHub Actions CI</li><li>Git & teamwork</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">How I work</div>
+      <h2>Approach</h2>
+    </div>
+    <div class="approach">
+      <div class="ap reveal"><span class="n">01</span><h4>Model the data first</h4><p>A clear schema makes everything else simpler — I start from the database and the real-world rules.</p></div>
+      <div class="ap reveal"><span class="n">02</span><h4>Secure by default</h4><p>Validation on every input, hashed secrets, short-lived tokens and limits on sensitive routes.</p></div>
+      <div class="ap reveal"><span class="n">03</span><h4>Prove it with tests</h4><p>Features ship with tests, and CI runs them on every push so nothing breaks quietly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="eyebrow">Let's talk</div>
+      <h2>Have a challenge, a project or a team that needs a backend developer?</h2>
+      <p class="sub" style="margin-bottom:4px">The fastest way to reach me is through GitHub.</p>
+      <div class="cta">
+        <a class="btn btn-blue" href="https://github.com/siradjbelmili">Find me on GitHub →</a>
+        <a class="btn btn-line" href="https://github.com/siradjbelmili/cleanApp">Browse my code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Siradj Belmili</span>
+    <span class="mono">built with HTML & CSS · hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
